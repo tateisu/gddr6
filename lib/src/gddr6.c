@@ -127,8 +127,6 @@ void gddr6_memory_map(void)
 
 void gddr6_monitor_temperatures(void)
 {
-   while (1) {
-        printf("\rVRAM Temps: |");
         for (uint32_t i = 0; i < ctx.num_devices; i++)
         {
             if (ctx.devices[i].mapped_addr == NULL || ctx.devices[i].mapped_addr == MAP_FAILED)
@@ -140,11 +138,9 @@ void gddr6_monitor_temperatures(void)
             uint32_t read_result = *((uint32_t *)virt_addr);
             uint32_t temp = ((read_result & 0x00000fff) / 0x20);
 
-            printf(" %3u°C |", temp);
+            printf("%u,[%u]%s\n", temp,i,ctx.devices[i].name);
         }
         fflush(stdout);
-        sleep(1);
-   }
 }
 
 void gddr6_cleanup(int signal)
